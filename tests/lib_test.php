@@ -256,7 +256,7 @@ final class lib_test extends \advanced_testcase {
 
         /** @var \enrol_autoenrol_plugin $plugin */
         $plugin = enrol_get_plugin('autoenrol');
-        $welcomehtml = '<p>Hello {$a->fullname}</p><div dir="rtl">ﺥﻮﺷ ﺂﻣﺪﯾﺩ</div><p><a href="{$a->link}">{$a->coursename}</a></p>';
+        $welcomehtml = '<p>Hello {$a->fullname}</p><div dir="rtl">خوش آمدید</div><p><a href="{$a->link}">{$a->coursename}</a></p>';
         $instanceid = $plugin->add_instance($course, [
             'status' => ENROL_INSTANCE_ENABLED,
             'roleid' => $studentrole->id,
