@@ -24,11 +24,12 @@
 
 namespace enrol_autoenrol;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 /**
  * Login-enrol sync and $PAGE->context.
- *
- * @covers \enrol_autoenrol_plugin::sync_user_enrolments
  */
+#[CoversMethod(\enrol_autoenrol_plugin::class, 'sync_user_enrolments')]
 final class sync_page_context_test extends \advanced_testcase {
     public function setUp(): void {
         parent::setUp();

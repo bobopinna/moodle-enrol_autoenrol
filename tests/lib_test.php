@@ -26,6 +26,8 @@
 namespace enrol_autoenrol;
 
 use context_course;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
@@ -37,12 +39,10 @@ require_once($CFG->dirroot . '/enrol/autoenrol/tests/testable_enrol_autoenrol_pl
 /**
  * Autoenrol enrolment tests.
  */
+#[CoversMethod(\enrol_autoenrol_plugin::class, 'email_welcome_message')]
 final class lib_test extends \advanced_testcase {
     /**
      * Ensure disabled welcome messages do not submit notifications.
-     *
-     * @covers ::enrol_autoenrol->email_welcome_message
-     * [CoversFunction(::enrol_autoenrol->email_welcome_message)]
      */
     public function test_welcome_disabled_submits_no_message(): void {
         $this->resetAfterTest();
@@ -60,9 +60,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Ensure welcome messages are sent once through the Message API.
-     *
-     * @covers ::enrol_autoenrol->email_welcome_message
-     * [CoversFunction(::enrol_autoenrol->email_welcome_message)]
      */
     public function test_welcome_enabled_submits_one_message_with_expected_payload(): void {
         $this->resetAfterTest();
@@ -108,16 +105,13 @@ final class lib_test extends \advanced_testcase {
         $this->assertDoesNotMatchRegularExpression('/<[^>]+>/', $message->fullmessage);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('subject_normalisation_provider')]
     /**
      * Ensure the welcome sender can be exercised directly for subject edge cases.
      *
      * @param string $coursename
      * @param string $expectedsubject
-     *
-     * @covers ::enrol_autoenrol->email_welcome_message
-     * [CoversFunction(::enrol_autoenrol->email_welcome_message)]
      */
+    #[DataProvider('subject_normalisation_provider')]
     public function test_subject_normalisation_cases(string $coursename, string $expectedsubject): void {
         global $DB;
 
@@ -143,9 +137,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Ensure the noreply sender remains supported.
-     *
-     * @covers ::enrol_autoenrol->email_welcome_message
-     * [CoversFunction(::enrol_autoenrol->email_welcome_message)]
      */
     public function test_welcome_message_can_use_noreply_sender(): void {
         $this->resetAfterTest();
@@ -165,9 +156,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Ensure the existing call sites still route through the shared welcome sender.
-     *
-     * @covers ::enrol_autoenrol->email_welcome_message
-     * [CoversFunction(::enrol_autoenrol->email_welcome_message)]
      */
     public function test_welcome_call_sites_route_through_shared_method(): void {
         $contents = file_get_contents(__DIR__ . '/../lib.php');
